@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # 1. Load sales data
 df = pd.read_csv("sales.csv")
@@ -27,7 +28,11 @@ weekly_summary = df['Revenue'].resample('W').sum().reset_index()
 # 7. Monthly revenue summary
 monthly_summary = df['Revenue'].resample('M').sum().reset_index()
 
-# 8. Save to Excel with multiple sheets
+# 8. Plot monthly revenue trend
+monthly_summary.plot(x='Date', y='Revenue', kind='line', title='Monthly Revenue Trend')
+plt.savefig("monthly_revenue_chart.png")
+
+# 9. Save to Excel with multiple sheets
 with pd.ExcelWriter("sales_report.xlsx") as writer:
     daily_summary.to_excel(writer, sheet_name="Daily", index=False)
     weekly_summary.to_excel(writer, sheet_name="Weekly", index=False)
